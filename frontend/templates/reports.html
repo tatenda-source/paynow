@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Reports - Reconciliation Oracle{% endblock %}
+{% block nav_reports %}active{% endblock %}
+{% block page_title %}Reports{% endblock %}
+
+{% block content %}
+<!-- Report Selector -->
+<div class="filter-bar mb-3">
+  <div class="filter-group">
+    <label>Report Period</label>
+    <select class="form-select" id="reportPeriod" onchange="updateReport()">
+      <option value="daily">Daily (13 Mar 2026)</option>
+      <option value="weekly" selected>Weekly (7-13 Mar 2026)</option>
+      <option value="monthly">Monthly (March 2026)</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label>Merchant</label>
+    <select class="form-select" id="reportMerchant" onchange="updateReport()">
+      <option value="all">All Merchants</option>
+      <option value="ok">OK Zimbabwe</option>
+      <option value="tm">TM Pick n Pay</option>
+      <option value="spar">SPAR Zimbabwe</option>
+      <option value="chicken">Chicken Inn / Innscor</option>
+    </select>
+  </div>
+  <div class="filter-group" style="align-self: flex-end;">
+    <button class="btn btn-primary btn-sm" onclick="updateReport()">Generate Report</button>
+  </div>
+  <div class="filter-group" style="align-self: flex-end; margin-left: auto;">
+    <button class="btn btn-ghost btn-sm" onclick="showToast('Downloading PDF report...', 'info')">&#x2B73; PDF</button>
+  </div>
+  <div class="filter-group" style="align-self: flex-end;">
+    <button class="btn btn-ghost btn-sm" onclick="showToast('Downloading CSV export...', 'info')">&#x2B73; CSV</button>
+  </div>
+</div>
+
+<!-- Summary Metrics -->
+<div class="card mb-3">
+  <h3 class="section-title mb-2">Summary Metrics</h3>
+  <div class="metrics-row" id="reportMetrics">
+    <div class="metric-item">
+      <div class="metric-value" id="rptTotalTxn">12,847</div>
+      <div class="metric-label">Total Transactions</div>
+    </div>
+    <div class="metric-item">
+      <div class="metric-value" id="rptTotalVol">ZWL 4.2M</div>
+      <div class="metric-label">Total Volume</div>
+    </div>
+    <div class="metric-item">
+      <div class="metric-value" id="rptMatchRate">94.7%</div>
+      <div class="metric-label">Match Rate</div>
+    </div>
+    <div class="metric-item">
+      <div class="metric-value" id="rptDiscrepancies">682</div>
+      <div class="metric-label">Discrepancies</div>
+    </div>
+    <div class="metric-item">
+      <div class="metric-value" id="rptRecovered">ZWL 187K</div>
+      <div class="metric-label">Amount Recovered</div>
+    </div>
+    <div class="metric-item">
+      <div class="metric-value" id="rptDisputes">14</div>
+      <div class="metric-label">Disputes Filed</div>
+    </div>
+  </div>
+</div>
+
+<!-- Breakdown by Source -->
+<div class="card mb-3">
+  <div class="section-header">
+    <h3 class="section-title">Breakdown by Payment Source</h3>
+  </div>
+  <div class="table-wrapper">
+    <table id="reportBreakdownTable">
+      <thead>
+        <tr>
+          <th>Source</th>
+          <th>Transactions</th>
+          <th>Volume (ZWL)</th>
+          <th>Matched</th>
+          <th>Unmatched</th>
+          <th>Match Rate</th>
+          <th>Discrepancy Amt</th>
+        </tr>
+      </thead>
+      <tbody id="reportBreakdownBody">
+        <!-- Populated by JS -->
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Detailed Discrepancy Table -->
+<div class="card">
+  <div class="section-header">
+    <h3 class="section-title">Top Discrepancies</h3>
+    <span class="section-action" onclick="showToast('Exporting full discrepancy list...', 'info')">Export All</span>
+  </div>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Merchant</th>
+          <th>Source</th>
+          <th>Expected (ZWL)</th>
+          <th>Actual (ZWL)</th>
+          <th>Difference</th>
+          <th>Type</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="discrepancyBody">
+        <!-- Populated by JS -->
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    populateReportBreakdown();
+    populateDiscrepancyTable();
+  });
+</script>
+{% endblock %}

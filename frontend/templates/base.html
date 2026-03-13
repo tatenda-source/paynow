@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Reconciliation Oracle{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">&#x25C8;</div>
+        <div class="brand-text">
+          <span class="brand-name">Recon Oracle</span>
+          <span class="brand-sub">Reconciliation Engine</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Main</div>
+
+        <a href="/dashboard" class="nav-item {% block nav_dashboard %}{% endblock %}" data-page="dashboard">
+          <span class="nav-icon">&#x25A3;</span>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="/transactions" class="nav-item {% block nav_transactions %}{% endblock %}" data-page="transactions">
+          <span class="nav-icon">&#x21C4;</span>
+          <span>Transactions</span>
+        </a>
+
+        <a href="/reconciliation" class="nav-item {% block nav_reconciliation %}{% endblock %}" data-page="reconciliation">
+          <span class="nav-icon">&#x2726;</span>
+          <span>Reconciliation</span>
+        </a>
+
+        <a href="/disputes" class="nav-item {% block nav_disputes %}{% endblock %}" data-page="disputes">
+          <span class="nav-icon">&#x2691;</span>
+          <span>Disputes</span>
+          <span class="nav-badge">3</span>
+        </a>
+
+        <div class="nav-section-title">Analytics</div>
+
+        <a href="/reports" class="nav-item {% block nav_reports %}{% endblock %}" data-page="reports">
+          <span class="nav-icon">&#x25B6;</span>
+          <span>Reports</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="settings">
+          <span class="nav-icon">&#x2699;</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="avatar">TN</div>
+        <div class="user-info">
+          <span class="user-name">Tatenda N.</span>
+          <span class="user-role">Administrator</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-toggle" id="mobileToggle" onclick="document.getElementById('sidebar').classList.toggle('open')">&#x2630;</button>
+          <h1 class="page-title">{% block page_title %}Dashboard{% endblock %}</h1>
+        </div>
+        <div class="topbar-right">
+          <select class="merchant-selector" id="merchantSelector">
+            <option value="all">All Merchants</option>
+            <option value="ok">OK Zimbabwe</option>
+            <option value="tm">TM Pick n Pay</option>
+            <option value="spar">SPAR Zimbabwe</option>
+            <option value="chicken">Chicken Inn / Innscor</option>
+            <option value="econet">Econet Wireless</option>
+            <option value="delta">Delta Beverages</option>
+            <option value="meikles">Meikles Limited</option>
+          </select>
+          <button class="topbar-btn" title="Notifications" onclick="showToast('No new notifications', 'info')">
+            &#x1F514;
+            <span class="notif-dot"></span>
+          </button>
+          <button class="topbar-btn" title="Help">&#x2753;</button>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <main class="content-area">
+        {% block content %}{% endblock %}
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/static/js/app.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

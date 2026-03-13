@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Transactions - Reconciliation Oracle{% endblock %}
+{% block nav_transactions %}active{% endblock %}
+{% block page_title %}Transactions{% endblock %}
+
+{% block content %}
+<!-- Filter Bar -->
+<div class="filter-bar">
+  <div class="filter-group">
+    <label>From Date</label>
+    <input type="date" class="form-input" id="filterDateFrom" value="2026-03-01">
+  </div>
+  <div class="filter-group">
+    <label>To Date</label>
+    <input type="date" class="form-input" id="filterDateTo" value="2026-03-13">
+  </div>
+  <div class="filter-group">
+    <label>Source</label>
+    <select class="form-select" id="filterSource">
+      <option value="">All Sources</option>
+      <option value="Paynow">Paynow</option>
+      <option value="EcoCash">EcoCash</option>
+      <option value="InnBucks">InnBucks</option>
+      <option value="Bank Transfer">Bank Transfer</option>
+      <option value="ZimSwitch">ZimSwitch</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label>Status</label>
+    <select class="form-select" id="filterStatus">
+      <option value="">All Statuses</option>
+      <option value="Completed">Completed</option>
+      <option value="Pending">Pending</option>
+      <option value="Failed">Failed</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label>Min Amount</label>
+    <input type="number" class="form-input" id="filterAmountMin" placeholder="0.00" style="width:100px">
+  </div>
+  <div class="filter-group">
+    <label>Max Amount</label>
+    <input type="number" class="form-input" id="filterAmountMax" placeholder="999999" style="width:100px">
+  </div>
+  <div class="filter-group" style="align-self: flex-end;">
+    <button class="btn btn-primary btn-sm" onclick="applyTransactionFilters()">Apply Filters</button>
+  </div>
+  <div class="filter-group" style="align-self: flex-end;">
+    <button class="btn btn-ghost btn-sm" onclick="resetTransactionFilters()">Reset</button>
+  </div>
+</div>
+
+<!-- Actions Bar -->
+<div class="flex-between mb-2">
+  <div>
+    <span class="text-muted" id="txnCountLabel">Showing 0 transactions</span>
+  </div>
+  <div class="flex gap-1">
+    <button class="btn btn-ghost btn-sm" onclick="exportTransactions()">&#x2B73; Export CSV</button>
+  </div>
+</div>
+
+<!-- Transactions Table -->
+<div class="table-wrapper">
+  <table id="transactionsTable">
+    <thead>
+      <tr>
+        <th onclick="sortTable('transactionsTable', 0)">ID <span class="sort-icon">&#x2195;</span></th>
+        <th onclick="sortTable('transactionsTable', 1)">Date <span class="sort-icon">&#x2195;</span></th>
+        <th onclick="sortTable('transactionsTable', 2)">Payer <span class="sort-icon">&#x2195;</span></th>
+        <th onclick="sortTable('transactionsTable', 3)">Amount <span class="sort-icon">&#x2195;</span></th>
+        <th onclick="sortTable('transactionsTable', 4)">Source <span class="sort-icon">&#x2195;</span></th>
+        <th onclick="sortTable('transactionsTable', 5)">Status <span class="sort-icon">&#x2195;</span></th>
+        <th onclick="sortTable('transactionsTable', 6)">Match <span class="sort-icon">&#x2195;</span></th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="transactionsBody">
+      <!-- Populated by JS -->
+    </tbody>
+  </table>
+</div>
+
+<!-- Pagination -->
+<div class="pagination" id="txnPagination">
+  <div class="pagination-info" id="paginationInfo">Showing 1-20 of 0</div>
+  <div class="pagination-controls" id="paginationControls">
+    <!-- Populated by JS -->
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    populateTransactions();
+  });
+</script>
+{% endblock %}

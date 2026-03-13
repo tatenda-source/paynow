@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block title %}Reconciliation - Reconciliation Oracle{% endblock %}
+{% block nav_reconciliation %}active{% endblock %}
+{% block page_title %}Reconciliation{% endblock %}
+
+{% block content %}
+<!-- Run Reconciliation -->
+<div class="card mb-3">
+  <div class="flex-between">
+    <div>
+      <h3 class="section-title">Run Reconciliation</h3>
+      <p class="mt-1" style="font-size:0.85rem;">Launch the AI agent pipeline to reconcile transactions across all sources.</p>
+    </div>
+    <button class="btn btn-primary" id="runReconBtn" onclick="runReconciliation()">
+      &#x2726; Run Reconciliation
+    </button>
+  </div>
+</div>
+
+<!-- Agent Pipeline Progress -->
+<div class="card mb-3" id="pipelineCard">
+  <div class="section-header">
+    <h3 class="section-title">Agent Pipeline Progress</h3>
+    <span class="badge badge-blue" id="pipelineStatusBadge"><span class="badge-dot"></span> Ready</span>
+  </div>
+  <div class="pipeline-stepper" id="reconPipeline">
+    <div class="step" id="step-ingestion">
+      <div class="step-circle">1</div>
+      <div class="step-label">Ingestion</div>
+      <div class="step-status">Waiting</div>
+    </div>
+    <div class="step" id="step-matching">
+      <div class="step-circle">2</div>
+      <div class="step-label">Matching</div>
+      <div class="step-status">Waiting</div>
+    </div>
+    <div class="step" id="step-analysis">
+      <div class="step-circle">3</div>
+      <div class="step-label">Analysis</div>
+      <div class="step-status">Waiting</div>
+    </div>
+    <div class="step" id="step-recovery">
+      <div class="step-circle">4</div>
+      <div class="step-label">Recovery</div>
+      <div class="step-status">Waiting</div>
+    </div>
+    <div class="step" id="step-disputes">
+      <div class="step-circle">5</div>
+      <div class="step-label">Disputes</div>
+      <div class="step-status">Waiting</div>
+    </div>
+    <div class="step" id="step-report">
+      <div class="step-circle">6</div>
+      <div class="step-label">Report</div>
+      <div class="step-status">Waiting</div>
+    </div>
+  </div>
+</div>
+
+<!-- Results Tabs -->
+<div class="card mb-3">
+  <div class="tabs" id="reconTabs">
+    <button class="tab active" onclick="switchReconTab('matched')">
+      Matched <span class="tab-count" id="matchedCount">0</span>
+    </button>
+    <button class="tab" onclick="switchReconTab('unmatched')">
+      Unmatched <span class="tab-count" id="unmatchedCount">0</span>
+    </button>
+    <button class="tab" onclick="switchReconTab('partial')">
+      Partial <span class="tab-count" id="partialCount">0</span>
+    </button>
+  </div>
+
+  <!-- Matched Tab -->
+  <div class="tab-content active" id="tab-matched">
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Transaction ID</th>
+            <th>Source A</th>
+            <th>Source B</th>
+            <th>Amount</th>
+            <th>Confidence</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="matchedBody">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Unmatched Tab -->
+  <div class="tab-content" id="tab-unmatched">
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Transaction ID</th>
+            <th>Source</th>
+            <th>Payer</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="unmatchedBody">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Partial Tab -->
+  <div class="tab-content" id="tab-partial">
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Transaction ID</th>
+            <th>Source A</th>
+            <th>Source B</th>
+            <th>Amount Diff</th>
+            <th>Confidence</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="partialBody">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Side-by-Side Comparison -->
+<div class="card" id="comparisonCard" style="display:none;">
+  <div class="section-header">
+    <h3 class="section-title">Transaction Comparison</h3>
+    <button class="btn btn-ghost btn-sm" onclick="document.getElementById('comparisonCard').style.display='none'">Close</button>
+  </div>
+
+  <div class="confidence-bar-wrapper mb-2">
+    <span style="font-size:0.82rem; color:var(--text-secondary);">Match Confidence:</span>
+    <div class="confidence-bar">
+      <div class="confidence-fill high" id="compConfidenceFill" style="width:0%"></div>
+    </div>
+    <span class="confidence-value" id="compConfidenceVal">0%</span>
+  </div>
+
+  <div class="comparison-panel" id="comparisonPanel">
+    <div class="comparison-side" id="compLeft">
+      <h4>Source A (Paynow)</h4>
+      <!-- Populated by JS -->
+    </div>
+    <div class="comparison-divider"><span>&#x2194;</span></div>
+    <div class="comparison-side" id="compRight">
+      <h4>Source B (Bank)</h4>
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    populateReconResults();
+  });
+</script>
+{% endblock %}

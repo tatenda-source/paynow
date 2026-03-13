@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Reconciliation Oracle{% endblock %}
+{% block nav_dashboard %}active{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<!-- KPI Cards -->
+<div class="kpi-grid" id="kpiGrid">
+  <div class="kpi-card">
+    <div class="kpi-header">
+      <div class="kpi-icon teal">&#x21C4;</div>
+      <span class="kpi-trend up" id="kpiTrend0"></span>
+    </div>
+    <div class="kpi-value" id="kpiValue0">—</div>
+    <div class="kpi-label">Total Transactions</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-header">
+      <div class="kpi-icon blue">&#x2713;</div>
+      <span class="kpi-trend up" id="kpiTrend1"></span>
+    </div>
+    <div class="kpi-value" id="kpiValue1">—</div>
+    <div class="kpi-label">Match Rate</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-header">
+      <div class="kpi-icon yellow">&#x26A0;</div>
+      <span class="kpi-trend down" id="kpiTrend2"></span>
+    </div>
+    <div class="kpi-value" id="kpiValue2">—</div>
+    <div class="kpi-label">Discrepancies Found</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-header">
+      <div class="kpi-icon teal">&#x2191;</div>
+      <span class="kpi-trend up" id="kpiTrend3"></span>
+    </div>
+    <div class="kpi-value" id="kpiValue3">—</div>
+    <div class="kpi-label">Recovery Rate</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-header">
+      <div class="kpi-icon red">&#x2691;</div>
+      <span class="kpi-trend down" id="kpiTrend4"></span>
+    </div>
+    <div class="kpi-value" id="kpiValue4">—</div>
+    <div class="kpi-label">Pending Disputes</div>
+  </div>
+</div>
+
+<!-- Pipeline Status -->
+<div class="card mb-3">
+  <div class="section-header">
+    <h3 class="section-title">Reconciliation Pipeline</h3>
+    <span class="badge badge-green"><span class="badge-dot"></span> Last run: 12 min ago</span>
+  </div>
+  <div class="pipeline-stepper" id="dashboardPipeline">
+    <div class="step completed">
+      <div class="step-circle">&#x2713;</div>
+      <div class="step-label">Ingestion</div>
+      <div class="step-status">Complete</div>
+    </div>
+    <div class="step completed">
+      <div class="step-circle">&#x2713;</div>
+      <div class="step-label">Matching</div>
+      <div class="step-status">Complete</div>
+    </div>
+    <div class="step completed">
+      <div class="step-circle">&#x2713;</div>
+      <div class="step-label">Analysis</div>
+      <div class="step-status">Complete</div>
+    </div>
+    <div class="step active">
+      <div class="step-circle">&#x25CF;</div>
+      <div class="step-label">Recovery</div>
+      <div class="step-status">Processing</div>
+    </div>
+    <div class="step">
+      <div class="step-circle">5</div>
+      <div class="step-label">Disputes</div>
+      <div class="step-status">Pending</div>
+    </div>
+    <div class="step">
+      <div class="step-circle">6</div>
+      <div class="step-label">Report</div>
+      <div class="step-status">Pending</div>
+    </div>
+  </div>
+</div>
+
+<!-- Charts Row -->
+<div class="grid-2">
+  <div class="card">
+    <div class="section-header">
+      <h3 class="section-title">Match Distribution</h3>
+      <span class="section-action">View Details</span>
+    </div>
+    <div class="chart-container">
+      <canvas id="pieChart"></canvas>
+    </div>
+  </div>
+  <div class="card">
+    <div class="section-header">
+      <h3 class="section-title">Daily Transaction Volume</h3>
+      <span class="section-action">Last 7 Days</span>
+    </div>
+    <div class="chart-container">
+      <canvas id="barChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="card">
+  <div class="section-header">
+    <h3 class="section-title">Recent Activity</h3>
+    <span class="section-action">View All</span>
+  </div>
+  <div class="activity-feed" id="activityFeed">
+    <!-- Populated by JS -->
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    populateDashboard();
+    drawPieChart();
+    drawBarChart();
+    populateActivityFeed();
+  });
+</script>
+{% endblock %}

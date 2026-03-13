@@ -1,0 +1,12 @@
+flask
+anthropic
+claude-agent-sdk
+pandas
+fuzzywuzzy
+python-Levenshtein
+pdfplumber
+requests
+python-dotenv
+jinja2
+gunicorn
+pydantic

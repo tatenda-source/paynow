@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Disputes - Reconciliation Oracle{% endblock %}
+{% block nav_disputes %}active{% endblock %}
+{% block page_title %}Disputes{% endblock %}
+
+{% block content %}
+<!-- Disputes Split View -->
+<div class="flex-between mb-2">
+  <h3 class="section-title">Dispute Emails</h3>
+  <button class="btn btn-primary btn-sm" onclick="showToast('New dispute draft created', 'success')">+ New Dispute</button>
+</div>
+
+<div class="split-pane" id="disputePane">
+  <!-- Dispute List -->
+  <div class="split-list" id="disputeList">
+    <!-- Populated by JS -->
+  </div>
+
+  <!-- Dispute Detail -->
+  <div class="split-detail" id="disputeDetail">
+    <div class="empty-state" id="disputeEmpty">
+      <div class="empty-state-icon">&#x2709;</div>
+      <div class="empty-state-text">Select a dispute to view details</div>
+    </div>
+
+    <div id="disputeContent" style="display:none;">
+      <div class="flex-between mb-2">
+        <h3 id="disputeSubject" style="font-size:1rem;"></h3>
+        <div class="flex gap-1">
+          <button class="btn btn-ghost btn-sm" onclick="showToast('Editing dispute...', 'info')">&#x270E; Edit</button>
+          <button class="btn btn-primary btn-sm" onclick="showToast('Dispute email sent successfully', 'success')">&#x2709; Send</button>
+        </div>
+      </div>
+
+      <div class="email-preview" id="emailPreview">
+        <div class="email-header">
+          <div class="email-field">
+            <span class="email-field-label">To:</span>
+            <span id="emailTo"></span>
+          </div>
+          <div class="email-field">
+            <span class="email-field-label">From:</span>
+            <span>reconciliation@reconoracle.co.zw</span>
+          </div>
+          <div class="email-field">
+            <span class="email-field-label">Subject:</span>
+            <span id="emailSubjectLine"></span>
+          </div>
+          <div class="email-field">
+            <span class="email-field-label">Date:</span>
+            <span id="emailDate"></span>
+          </div>
+        </div>
+        <div class="email-body" id="emailBody"></div>
+      </div>
+
+      <!-- Evidence Attachments -->
+      <h4 class="mt-3 mb-1">Evidence Attachments</h4>
+      <div class="evidence-list" id="evidenceList">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    populateDisputes();
+  });
+</script>
+{% endblock %}
